@@ -1,2 +1,2 @@
-# Stable-Vaults-Aave
+# aave-erc4626-vault
 
