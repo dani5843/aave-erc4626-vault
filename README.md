@@ -1,63 +1,27 @@
-# Aave ERC-4626 Vault
+# Aave ERC4626 Vault
 
-An [ERC-4626](https://eips.ethereum.org/EIPS/eip-4626) tokenized vault that deposits user assets into [Aave V3](https://aave.com/docs) to earn yield. Built with Foundry, targeting the Sepolia testnet.
+An ERC4626 vault that supplies deposited assets to Aave V3 on Sepolia.
+This is a learning project and has not been audited.
 
-> ⚠️ **Learning project. Testnet only.** This code has not been audited and must not be used with real funds.
+## Test
 
-## How it works
-
-Users deposit an underlying asset (e.g. USDC) and receive vault shares. The vault supplies the assets to the Aave V3 Pool and holds the resulting aTokens. As interest accrues, the value of each share grows, and withdrawing redeems shares for the underlying asset plus yield.
-
-```
-User ──deposit──▶ Vault (ERC-4626) ──supply──▶ Aave V3 Pool
-User ◀─withdraw── Vault            ◀─withdraw── Aave V3 Pool
-```
-
-## Status
-
-- [x] Foundry project scaffold
-- [x] Base ERC-4626 vault (built on OpenZeppelin v5)
-- [x] Basic deposit/withdraw unit test with a mock asset
-- [x] CI (GitHub Actions)
-- [ ] Aave V3 integration (`totalAssets`, deposit/withdraw hooks)
-- [ ] Fork tests on Sepolia
-- [ ] Fuzz and invariant tests
-- [ ] Deployment script
-
-## Project structure
-
-```
-src/        Vault contract
-test/       Tests and mocks
-script/     Deployment scripts (planned)
-```
-
-## Getting started
-
-**Requirements:** [Foundry](https://book.getfoundry.sh/getting-started/installation)
-
-```bash
-git clone --recurse-submodules https://github.com/dani5843/aave-erc4626-vault.git
-cd aave-erc4626-vault
-forge build
-```
-
-Create a `.env` file (it is git-ignored):
-
-```
-SEPOLIA_RPC_URL=<your Sepolia RPC URL>
-```
-
-## Testing
+Requires Foundry. Set `SEPOLIA_RPC_URL` in `.env`, then run:
 
 ```bash
 forge test -vv
 ```
 
-## Roadmap
+The fork test deposits 1,000 LINK, advances time by 30 days, redeems,
+and checks that more LINK comes back than was deposited.
+Without `SEPOLIA_RPC_URL` the test is skipped.
 
-Deployment to Sepolia will use Foundry keystores, so no private key is stored in the repo or in `.env`. Deployed addresses will be added here once available.
+## Why LINK
 
-## License
+When checked, the Sepolia DAI, USDC and USDT reserves were over their
+supply caps. LINK had no supply cap.
 
-MIT
+## Known limitation
+
+Aave's index-based accounting can round the aToken balance down by a few
+wei, while shares are minted for the full deposit amount. The test allows
+a difference of up to 100 wei.
