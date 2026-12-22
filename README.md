@@ -25,3 +25,13 @@ supply caps. LINK had no supply cap.
 Aave's index-based accounting can round the aToken balance down by a few
 wei, while shares are minted for the full deposit amount. The test allows
 a difference of up to 100 wei.
+
+## How it works
+
+- `deposit` / `mint`: the vault takes the asset and supplies it to Aave.
+- `totalAssets`: the vault's aToken balance, so interest raises the share value.
+- `withdraw` / `redeem`: the vault burns shares and Aave sends the asset to the receiver.
+- The constructor rejects an aToken that does not match the asset and pool.
+
+`maxDeposit` and `maxWithdraw` do not account for Aave supply caps,
+pauses or available liquidity.
