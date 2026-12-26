@@ -7,8 +7,8 @@ import {AaveVault, IPool, IAToken} from "../src/AaveVault.sol";
 
 // Uses LINK: the Sepolia DAI, USDC and USDT reserves were over their supply caps.
 contract AaveVaultForkTest is Test {
-    address constant LINK  = 0xf8Fb3713D459D7C1018BD0A49D19b4C44290EBE5;
-    address constant POOL  = 0x6Ae43d3271ff6888e7Fc43Fd7321a503ff738951;
+    address constant LINK = 0xf8Fb3713D459D7C1018BD0A49D19b4C44290EBE5;
+    address constant POOL = 0x6Ae43d3271ff6888e7Fc43Fd7321a503ff738951;
     address constant ALINK = 0x3FfAf50D4F4E96eB78f2407c090b72e86eCaed24;
 
     AaveVault vault;

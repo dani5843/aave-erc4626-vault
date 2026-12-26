@@ -24,14 +24,10 @@ contract AaveVault is ERC4626 {
 
     error InvalidAToken();
 
-    constructor(IERC20 asset_, IPool pool_, IAToken aToken_)
-        ERC20("Aave Vault Share", "avSHARE")
-        ERC4626(asset_)
-    {
-        if (
-            aToken_.UNDERLYING_ASSET_ADDRESS() != address(asset_)
-                || aToken_.POOL() != address(pool_)
-        ) revert InvalidAToken();
+    constructor(IERC20 asset_, IPool pool_, IAToken aToken_) ERC20("Aave Vault Share", "avSHARE") ERC4626(asset_) {
+        if (aToken_.UNDERLYING_ASSET_ADDRESS() != address(asset_) || aToken_.POOL() != address(pool_)) {
+            revert InvalidAToken();
+        }
         pool = pool_;
         aToken = aToken_;
     }
@@ -40,16 +36,15 @@ contract AaveVault is ERC4626 {
         return aToken.balanceOf(address(this));
     }
 
-    function _deposit(address caller, address receiver, uint256 assets, uint256 shares)
-        internal override
-    {
+    function _deposit(address caller, address receiver, uint256 assets, uint256 shares) internal override {
         super._deposit(caller, receiver, assets, shares);
         IERC20(asset()).forceApprove(address(pool), assets);
         pool.supply(asset(), assets, address(this), 0);
     }
 
     function _withdraw(address caller, address receiver, address owner, uint256 assets, uint256 shares)
-        internal override
+        internal
+        override
     {
         if (caller != owner) _spendAllowance(owner, caller, shares);
         _burn(owner, shares);
