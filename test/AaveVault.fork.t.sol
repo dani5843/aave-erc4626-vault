@@ -34,4 +34,38 @@ contract AaveVaultForkTest is Test {
 
         assertGt(IERC20(LINK).balanceOf(alice), 1_000e18);
     }
+
+    function test_twoDepositors() public {
+        address bob = makeAddr("bob");
+        deal(LINK, bob, 1_000e18);
+
+        vm.startPrank(alice);
+        IERC20(LINK).approve(address(vault), 1_000e18);
+        uint256 aliceShares = vault.deposit(1_000e18, alice);
+        vm.stopPrank();
+
+        skip(30 days);
+
+        vm.startPrank(bob);
+        IERC20(LINK).approve(address(vault), 1_000e18);
+        uint256 bobShares = vault.deposit(1_000e18, bob);
+        vm.stopPrank();
+
+        // Bob joined after yield accrued, so each of his shares cost more
+        assertLt(bobShares, aliceShares);
+
+        skip(30 days);
+
+        vm.prank(alice);
+        vault.redeem(aliceShares, alice, alice);
+        vm.prank(bob);
+        vault.redeem(bobShares, bob, bob);
+
+        uint256 aliceBalance = IERC20(LINK).balanceOf(alice);
+        uint256 bobBalance = IERC20(LINK).balanceOf(bob);
+
+        // Alice was in longer, so she earned more
+        assertGt(aliceBalance, bobBalance);
+        assertGt(bobBalance, 1_000e18);
+    }
 }

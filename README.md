@@ -35,3 +35,8 @@ a difference of up to 100 wei.
 
 `maxDeposit` and `maxWithdraw` do not account for Aave supply caps,
 pauses or available liquidity.
+
+## Two depositors
+
+A second fork test checks that a later depositor gets fewer shares for the
+same amount, and that the earlier depositor ends up with more LINK.
