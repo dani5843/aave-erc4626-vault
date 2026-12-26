@@ -40,3 +40,8 @@ pauses or available liquidity.
 
 A second fork test checks that a later depositor gets fewer shares for the
 same amount, and that the earlier depositor ends up with more LINK.
+
+## Deployment (Sepolia)
+
+Verified contract:
+[0x3D35e20834e80d0b65eAdfE6037B936f36b6Ae88](https://sepolia.etherscan.io/address/0x3D35e20834e80d0b65eAdfE6037B936f36b6Ae88#code)
