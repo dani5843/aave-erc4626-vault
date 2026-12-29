@@ -45,7 +45,8 @@ contract AaveVault is ERC4626, ReentrancyGuard {
 
     function _withdraw(address caller, address receiver, address owner, uint256 assets, uint256 shares)
         internal
-        override nonReentrant
+        override
+        nonReentrant
     {
         if (caller != owner) _spendAllowance(owner, caller, shares);
         _burn(owner, shares);
