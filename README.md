@@ -45,3 +45,20 @@ same amount, and that the earlier depositor ends up with more LINK.
 
 Verified contract:
 [0x3D35e20834e80d0b65eAdfE6037B936f36b6Ae88](https://sepolia.etherscan.io/address/0x3D35e20834e80d0b65eAdfE6037B936f36b6Ae88#code)
+
+## Security Considerations
+
+- **Asset validation:** the constructor rejects an aToken that does not match
+  the asset and pool.
+- **Reentrancy:** the deposit and withdraw paths are `nonReentrant`. No test
+  simulates a reentrant call yet.
+- **Share manipulation:** a fork test covers one donation attack scenario and
+  checks that the attacker does not profit.
+- **Aave failures:** tests mock a reverting `supply` and `withdraw`, and check
+  that the user keeps their LINK or shares.
+- **Access control:** the vault has no admin functions. A test checks that a
+  stranger cannot redeem another user's shares.
+- **Yield:** interest depends on borrowing activity in Aave and is not
+  guaranteed. Tests that expect a gain rely on the forked market state.
+
+This project has not been audited and should not be used with real funds.

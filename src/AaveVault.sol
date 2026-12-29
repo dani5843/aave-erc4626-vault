@@ -5,6 +5,7 @@ import {ERC20} from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {ERC4626} from "@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol";
 import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
+import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
 
 interface IPool {
     function supply(address asset, uint256 amount, address onBehalfOf, uint16 referralCode) external;
@@ -16,7 +17,7 @@ interface IAToken is IERC20 {
     function POOL() external view returns (address);
 }
 
-contract AaveVault is ERC4626 {
+contract AaveVault is ERC4626, ReentrancyGuard {
     using SafeERC20 for IERC20;
 
     IPool public immutable pool;
@@ -36,7 +37,7 @@ contract AaveVault is ERC4626 {
         return aToken.balanceOf(address(this));
     }
 
-    function _deposit(address caller, address receiver, uint256 assets, uint256 shares) internal override {
+    function _deposit(address caller, address receiver, uint256 assets, uint256 shares) internal override nonReentrant {
         super._deposit(caller, receiver, assets, shares);
         IERC20(asset()).forceApprove(address(pool), assets);
         pool.supply(asset(), assets, address(this), 0);
