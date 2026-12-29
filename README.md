@@ -44,7 +44,7 @@ same amount, and that the earlier depositor ends up with more LINK.
 ## Deployment (Sepolia)
 
 Verified contract:
-[0x3D35e20834e80d0b65eAdfE6037B936f36b6Ae88](https://sepolia.etherscan.io/address/0x3D35e20834e80d0b65eAdfE6037B936f36b6Ae88#code)
+[0x35756aAa8244D68f14402af8eA0D83968165b376](https://sepolia.etherscan.io/address/0x35756aAa8244D68f14402af8eA0D83968165b376#code)
 
 ## Security Considerations
 
